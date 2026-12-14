@@ -2,7 +2,76 @@
 SET NAMES utf8mb4;
 USE pousada_etapa2;
 
--- 5 | Consultas demonstrativas
+-- Atividade 2 | Conferência do relacionamento 1:N entre categoria e quarto
+-- A. Quais categorias foram cadastradas e quanto custa a diária?
+SELECT cod_categoria, nome_categoria, preco_diaria
+FROM categoria
+ORDER BY cod_categoria;
+-- Resultado encontrado:
+-- +---------------+--------------------+--------------+
+-- | cod_categoria | nome_categoria     | preco_diaria |
+-- +---------------+--------------------+--------------+
+-- |            10 | Jardim             |       180.00 |
+-- |            20 | Varanda            |       240.00 |
+-- |            30 | Vista mar          |       300.00 |
+-- |            40 | Família            |       350.00 |
+-- |            50 | Chalé              |       420.00 |
+-- |            60 | Casal              |       220.00 |
+-- |            70 | Standard           |       150.00 |
+-- |            80 | Suíte panorâmica   |       520.00 |
+-- +---------------+--------------------+--------------+
+
+-- B. Quais quartos pertencem à categoria Standard?
+SELECT q.num_quarto, q.andar, c.nome_categoria
+FROM quarto AS q
+INNER JOIN categoria AS c ON c.cod_categoria = q.cod_categoria
+WHERE c.nome_categoria = 'Standard'
+ORDER BY q.num_quarto;
+-- Resultado encontrado:
+-- +------------+-------+----------------+
+-- | num_quarto | andar | nome_categoria |
+-- +------------+-------+----------------+
+-- |        405 |     4 | Standard       |
+-- |        406 |     4 | Standard       |
+-- |        407 |     4 | Standard       |
+-- |        408 |     4 | Standard       |
+-- +------------+-------+----------------+
+
+-- C. Quantos quartos existem em cada categoria, incluindo as que ainda não têm nenhum?
+-- COUNT ignora o número de quarto nulo que o LEFT JOIN traz para a categoria vazia.
+SELECT c.cod_categoria, c.nome_categoria, COUNT(q.num_quarto) AS quartos
+FROM categoria AS c
+LEFT JOIN quarto AS q ON q.cod_categoria = c.cod_categoria
+GROUP BY c.cod_categoria, c.nome_categoria
+ORDER BY c.cod_categoria;
+-- Resultado encontrado:
+-- +---------------+--------------------+---------+
+-- | cod_categoria | nome_categoria     | quartos |
+-- +---------------+--------------------+---------+
+-- |            10 | Jardim             |       2 |
+-- |            20 | Varanda            |       2 |
+-- |            30 | Vista mar          |       2 |
+-- |            40 | Família            |       2 |
+-- |            50 | Chalé              |       2 |
+-- |            60 | Casal              |       2 |
+-- |            70 | Standard           |       4 |
+-- |            80 | Suíte panorâmica   |       0 |
+-- +---------------+--------------------+---------+
+
+-- D. Qual categoria ainda aguarda o primeiro quarto?
+SELECT c.cod_categoria, c.nome_categoria
+FROM categoria AS c
+LEFT JOIN quarto AS q ON q.cod_categoria = c.cod_categoria
+WHERE q.num_quarto IS NULL
+ORDER BY c.cod_categoria;
+-- Resultado encontrado:
+-- +---------------+--------------------+
+-- | cod_categoria | nome_categoria     |
+-- +---------------+--------------------+
+-- |            80 | Suíte panorâmica   |
+-- +---------------+--------------------+
+
+-- Consultas demonstrativas
 
 -- Consulta 1 | Contatos de Iara (1FN)
 -- WHERE filtra o CPF. UNION ALL reúne os quatro contatos, um por linha.

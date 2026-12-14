@@ -6,26 +6,44 @@ USE pousada_etapa2;
 START TRANSACTION;
 
 -- Cenário 1 — Preparação para a temporada
--- A gerente organiza a equipe, define cinco faixas de diária e abre o catálogo.
+-- A gerente organiza a equipe, define oito faixas de diária e abre o catálogo.
 INSERT INTO funcionario (cpf_funcionario, nome, cargo) VALUES
     ('00000000901', 'Joana Luz', 'Recepcionista'),
     ('00000000902', 'Caio Mar', 'Supervisor de recepção'),
     ('00000000903', 'Lia Alves', 'Gerente'),
     ('00000000904', 'Rui Paz', 'Recepcionista'),
     ('00000000905', 'Ana Rosa', 'Camareira');
-INSERT INTO categoria (cod_categoria, nome_categoria, preco_diaria) VALUES
-    (10, 'Jardim', 180.00),
-    (20, 'Varanda', 240.00),
-    (30, 'Vista mar', 300.00),
-    (40, 'Família', 350.00),
-    (50, 'Chalé', 420.00);
-INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES
-    (101, 1, 'Limpo', 10),
-    (102, 1, 'Limpo', 10),
-    (201, 2, 'Em limpeza', 20),
-    (202, 2, 'Limpo', 30),
-    (301, 3, 'Limpo', 40),
-    (302, 3, 'Limpo', 50);
+-- Atividade 2 | Povoamento estratégico 1:N de categoria e quarto
+-- A gerência define oito categorias. A suíte panorâmica está em projeto,
+-- por isso já tem tarifa, mas ainda não tem quarto disponível.
+INSERT INTO categoria (cod_categoria, nome_categoria, preco_diaria) VALUES (10, 'Jardim', 180.00);
+INSERT INTO categoria (cod_categoria, nome_categoria, preco_diaria) VALUES (20, 'Varanda', 240.00);
+INSERT INTO categoria (cod_categoria, nome_categoria, preco_diaria) VALUES (30, 'Vista mar', 300.00);
+INSERT INTO categoria (cod_categoria, nome_categoria, preco_diaria) VALUES (40, 'Família', 350.00);
+INSERT INTO categoria (cod_categoria, nome_categoria, preco_diaria) VALUES (50, 'Chalé', 420.00);
+INSERT INTO categoria (cod_categoria, nome_categoria, preco_diaria) VALUES (60, 'Casal', 220.00);
+INSERT INTO categoria (cod_categoria, nome_categoria, preco_diaria) VALUES (70, 'Standard', 150.00);
+INSERT INTO categoria (cod_categoria, nome_categoria, preco_diaria) VALUES (80, 'Suíte panorâmica', 520.00);
+
+-- A equipe cadastra dois quartos em cada uma das seis primeiras categorias
+-- e quatro na Standard para atender à demanda por hospedagem econômica.
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (101, 1, 'Limpo', 10);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (102, 1, 'Limpo', 10);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (201, 2, 'Em limpeza', 20);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (103, 1, 'Limpo', 20);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (202, 2, 'Limpo', 30);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (104, 1, 'Limpo', 30);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (301, 3, 'Limpo', 40);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (401, 4, 'Limpo', 40);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (302, 3, 'Limpo', 50);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (402, 4, 'Limpo', 50);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (403, 4, 'Limpo', 60);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (404, 4, 'Limpo', 60);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (405, 4, 'Limpo', 70);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (406, 4, 'Limpo', 70);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (407, 4, 'Limpo', 70);
+INSERT INTO quarto (num_quarto, andar, status_limpeza, cod_categoria) VALUES (408, 4, 'Limpo', 70);
+
 INSERT INTO produto_servico (cod_item, nome_item, tipo, preco_unitario) VALUES
     (31, 'Água mineral', 'Frigobar', 7.00),
     (32, 'Passeio de jangada', 'Serviço', 80.00),

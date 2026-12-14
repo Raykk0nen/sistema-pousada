@@ -18,6 +18,28 @@ O banco reúne esses registros por hospedagem. Na estadia 5101, por exemplo, Iar
 4. **Check-out.** Uma hospedagem aceita vários pagamentos. A recepção confere o saldo, registra a saída e encerra a reserva. Enquanto a estadia está aberta, a saída permanece sem data.
 5. **Auditoria e gestão.** A equipe investiga divergências antes de alterar dados e exclui somente reservas de treinamento sem hospedagem. A gerência consulta as contas encerradas, os clientes que ainda não fizeram check-in e o faturamento por categoria.
 
+## Evolução do Projeto
+
+A tabela organiza as atividades na ordem do curso. Os links mostram os arquivos e as versões publicadas no GitHub.
+
+| Atividade | O que foi desenvolvido | Onde conferir |
+| --- | --- | --- |
+| 1 · Modelagem de dados | Descrição do minimundo, 12 entidades, 11 relacionamentos, cardinalidades, atributos e diagrama. | [Modelo conceitual](modelagem/MER.md) · [Commit da modelagem](https://github.com/Raykk0nen/sistema-pousada/commit/2f4c03a3f1b1e81a49ce4db0e4de7e5d86bfe757) |
+| 2 · Povoamento estratégico 1:N | Oito categorias e 16 quartos cadastrados com um `INSERT` por registro. Quatro consultas mostram os preços, os quartos Standard, a distribuição e a categoria sem quartos. | [Cenário 1 do DML](script-dml.sql) · [Consultas A a D do DQL](script-dql.sql) |
+| 3 · Implementação SQL | Criação das tabelas com chaves e restrições. Os cenários 1 a 5 acompanham a preparação da pousada, os cadastros, as reservas, as estadias e o fechamento das contas. | [Estrutura](script-ddl.sql) · [Base inicial](https://github.com/Raykk0nen/sistema-pousada/commit/306bbb602d354a822811b78ad6dee854921daef3) |
+| 4 · Manutenção e relatórios | Alterações estruturais, investigação de oito registros, exclusão de três reservas de teste e três relatórios gerenciais. | [Auditoria e resultados](script-dql.sql) · [Commit da manutenção](https://github.com/Raykk0nen/sistema-pousada/commit/cf5414585a148d99b556e3066422a761ced4be04) |
+
+### Conferência da atividade 2
+
+Cada quarto pertence a uma única categoria. A pousada pode cadastrar uma categoria antes de disponibilizar o primeiro quarto. Por isso, a consulta C usa `LEFT JOIN` e conta os números de quarto com `COUNT(q.num_quarto)`. Assim, a Suíte panorâmica aparece com zero.
+
+| Categorias em ordem de código | Quartos por categoria | Total |
+| --- | ---: | ---: |
+| 10 a 60 · Jardim, Varanda, Vista mar, Família, Chalé e Casal | 2 | 12 |
+| 70 · Standard | 4 | 4 |
+| 80 · Suíte panorâmica | 0 | 0 |
+| **8 categorias** | | **16** |
+
 ## Como executar no MySQL 8.0
 
 Use uma conexão em que o esquema `pousada_etapa2` ainda não exista. Execute os blocos na ordem abaixo para observar os dados antes e depois da auditoria.
