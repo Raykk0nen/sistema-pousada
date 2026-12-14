@@ -168,3 +168,20 @@ CREATE TABLE pagamento (
     CONSTRAINT fk_pagamento_hospedagem
         FOREIGN KEY (cod_hospedagem) REFERENCES hospedagem (cod_hospedagem)
 ) ENGINE=InnoDB;
+
+-- ETAPA 1 | Evolução da estrutura
+-- A governança precisa bloquear para vistoria os quartos dos andares superiores
+-- sem perder a informação de limpeza. Os quartos existentes começam liberados.
+ALTER TABLE quarto
+    ADD COLUMN em_vistoria BOOLEAN NOT NULL DEFAULT FALSE
+    CHECK (em_vistoria IN (0, 1));
+
+-- O financeiro precisa saber quando cada preço foi revisto. NULL indica
+-- ausência de revisão registrada, inclusive para itens anteriores à mudança.
+ALTER TABLE produto_servico
+    ADD COLUMN data_revisao DATE NULL DEFAULT NULL;
+
+-- A pousada passará a descrever os serviços com duração e roteiro.
+-- Ampliar de 150 para 220 caracteres preserva os nomes atuais.
+ALTER TABLE produto_servico
+    MODIFY COLUMN nome_item VARCHAR(220) NOT NULL;

@@ -114,3 +114,41 @@ INSERT INTO pagamento
     (94, '2026-05-12 09:55:00', 610.00, 'Pix', 5104),
     (95, '2026-05-15 09:55:00', 365.00, 'Crédito', 5105);
 COMMIT;
+
+-- 4 | ETAPA 2 — Execute somente após conferir 3A e 3B no script-dql.sql.
+SET NAMES utf8mb4;
+USE pousada_etapa2;
+
+START TRANSACTION;
+
+-- Cenário 6 — Auditoria e Atualização Cadastral/Operacional
+-- Em 19/05, a recepção confere os check-outs de Davi e Elisa e encerra as reservas.
+UPDATE reserva SET status = 'Concluída' WHERE cod_reserva = 7105 AND status = 'Em curso';
+UPDATE reserva SET status = 'Concluída' WHERE cod_reserva = 7106 AND status = 'Em curso';
+
+-- A governança bloqueia para vistoria os três quartos livres e limpos selecionados.
+UPDATE quarto SET em_vistoria = 1 WHERE num_quarto = 202 AND em_vistoria = 0;
+UPDATE quarto SET em_vistoria = 1 WHERE num_quarto = 301 AND em_vistoria = 0;
+UPDATE quarto SET em_vistoria = 1 WHERE num_quarto = 302 AND em_vistoria = 0;
+
+-- Ao meio-dia, a gerência aprova a nova tabela do frigobar. Os lançamentos
+-- anteriores mantêm seus subtotais, inclusive a água lançada às 9h.
+UPDATE produto_servico SET preco_unitario = 7.50, data_revisao = '2026-05-19'
+WHERE cod_item = 31 AND data_revisao IS NULL;
+UPDATE produto_servico SET preco_unitario = 6.00, data_revisao = '2026-05-19'
+WHERE cod_item = 33 AND data_revisao IS NULL;
+UPDATE produto_servico SET preco_unitario = 7.00, data_revisao = '2026-05-19'
+WHERE cod_item = 35 AND data_revisao IS NULL;
+
+-- Cenário 7 — Expurgo de Registros Inválidos
+-- Apenas simulações de 17/05 sem hospedagem. A FK continua ativa.
+DELETE FROM reserva
+WHERE cod_reserva = 7107 AND status = 'Teste' AND data_reserva = '2026-05-17'
+  AND NOT EXISTS (SELECT 1 FROM hospedagem AS h WHERE h.cod_reserva = reserva.cod_reserva);
+DELETE FROM reserva
+WHERE cod_reserva = 7108 AND status = 'Teste' AND data_reserva = '2026-05-17'
+  AND NOT EXISTS (SELECT 1 FROM hospedagem AS h WHERE h.cod_reserva = reserva.cod_reserva);
+DELETE FROM reserva
+WHERE cod_reserva = 7109 AND status = 'Teste' AND data_reserva = '2026-05-17'
+  AND NOT EXISTS (SELECT 1 FROM hospedagem AS h WHERE h.cod_reserva = reserva.cod_reserva);
+COMMIT;
